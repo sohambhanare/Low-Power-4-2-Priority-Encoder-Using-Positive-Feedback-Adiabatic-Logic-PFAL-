@@ -1,0 +1,37 @@
+USER SYMBOL by DSCH3
+DATE 20-04-2026 05:24:18 AM
+SYM  #nandPFAL
+BB(0,0,40,50)
+TITLE 10 -7  #nandPFAL
+MODEL 6000
+REC(5,5,30,40)
+PIN(0,30,0.00,0.00)in1_bar
+PIN(0,40,0.00,0.00)in1
+PIN(0,10,0.00,0.00)in2_bar
+PIN(0,20,0.00,0.00)in2
+PIN(40,10,2.00,1.00)out1_bar
+PIN(40,20,2.00,1.00)out1
+LIG(0,30,5,30)
+LIG(0,40,5,40)
+LIG(0,10,5,10)
+LIG(0,20,5,20)
+LIG(35,10,40,10)
+LIG(35,20,40,20)
+LIG(5,5,5,45)
+LIG(5,5,35,5)
+LIG(35,5,35,45)
+LIG(35,45,5,45)
+VLG module nandPFAL( in1_bar,in1,in2_bar,in2,out1_bar,out1);
+VLG  input in1_bar,in1,in2_bar,in2;
+VLG  output out1_bar,out1;
+VLG  wire w2,w4,w6,w8,;
+VLG  pmos #(10) pmos_1(w4,w2,out1); // 2.0u 0.12u
+VLG  pmos #(10) pmos_2(w6,w4,out1_bar); // 2.0u 0.12u
+VLG  nmos #(10) nmos_3(w6,vss,out1_bar); // 1.0u 0.12u
+VLG  nmos #(17) nmos_4(vss,w2,out1); // 1.0u 0.12u
+VLG  nmos #(10) nmos_5(w8,vdd,in1); // 1.0u 0.12u
+VLG  nmos #(31) nmos_6(out1,vdd,in1_bar); // 1.0u 0.12u
+VLG  nmos #(31) nmos_7(out1,vdd,in2_bar); // 1.0u 0.12u
+VLG  nmos #(24) nmos_8(out1_bar,w8,in2); // 1.0u 0.12u
+VLG endmodule
+FSYM
